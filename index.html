@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>自己位置推定シミュレーター</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>自己位置推定シミュレーター</h1>
+      <p>誤差のある移動量とランドマーク観測から、パーティクルフィルタでロボットの位置を推定します。</p>
+    </header>
+
+    <section class="layout">
+      <div>
+        <canvas id="map" width="720" height="560"></canvas>
+        <canvas id="chart" width="720" height="180"></canvas>
+      </div>
+      <aside>
+        <div class="buttons">
+          <button id="toggle">一時停止</button>
+          <button id="reset">リセット</button>
+          <button id="teleport">位置をずらす</button>
+        </div>
+        <label>パーティクル数 <span id="particleValue"></span>
+          <input id="particles" type="range" min="100" max="2000" step="100" value="800">
+        </label>
+        <label>移動ノイズ <span id="motionValue"></span>
+          <input id="motionNoise" type="range" min="0" max="0.3" step="0.01" value="0.08">
+        </label>
+        <label>センサーノイズ <span id="sensorValue"></span>
+          <input id="sensorNoise" type="range" min="0.01" max="0.5" step="0.01" value="0.12">
+        </label>
+        <label>初期位置のばらつき <span id="spreadValue"></span>
+          <input id="initialSpread" type="range" min="0.05" max="1.5" step="0.05" value="0.6">
+        </label>
+        <label>観測が欠ける確率 <span id="dropoutValue"></span>
+          <input id="dropout" type="range" min="0" max="0.8" step="0.05" value="0.1">
+        </label>
+        <label>外れ値の確率 <span id="outlierValue"></span>
+          <input id="outlier" type="range" min="0" max="0.3" step="0.01" value="0.02">
+        </label>
+        <dl>
+          <dt>推定誤差</dt><dd id="error">-</dd>
+          <dt>平均誤差（RMSE）</dt><dd id="rmse">-</dd>
+          <dt>移動量だけの誤差</dt><dd id="deadError">-</dd>
+          <dt>パーティクルの広がり</dt><dd id="spread">-</dd>
+          <dt>有効サンプル数</dt><dd id="ess">-</dd>
+          <dt>向きの誤差</dt><dd id="headingError">-</dd>
+          <dt>観測できたランドマーク</dt><dd id="observed">-</dd>
+          <dt>EKFの誤差</dt><dd id="ekfError">-</dd>
+        </dl>
+        <ul class="legend">
+          <li><i class="true"></i>真の位置</li>
+          <li><i class="estimate"></i>推定位置</li>
+          <li><i class="dead"></i>移動量だけの位置</li>
+          <li><i class="ekf"></i>EKFの推定位置</li>
+          <li><i class="landmark"></i>ランドマーク</li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+  <script src="particle-filter.js"></script>
+  <script src="geometry.js"></script>
+  <script src="ekf.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
